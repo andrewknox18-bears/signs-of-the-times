@@ -189,7 +189,7 @@ details.deeper[open]>summary{margin-bottom:10px}
 .sr.ref{color:var(--mute)}.sr.now .sl{color:var(--ink);font-style:italic}.sr .sl{text-align:right}.sr:not(.ref) .sl{font-weight:700;color:var(--ink)}
 .sv{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:3px;white-space:nowrap}
 .sv-boom{background:#cfe3dd;color:#1d4d43}.sv-ok{background:var(--paper);color:var(--soft);border:1px solid var(--strong)}.sv-sq{background:#f1dfc7;color:#7a4f12}.sv-sev{background:#e9c3c3;color:#7a1f2a}.sv-col{background:#a8323f;color:#fff}
-.um-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:-4px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.um-bar{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--paper);margin:0 0 16px}.um-bar button{flex:1 1 170px;text-align:left;background:none;border:0;border-right:1px solid var(--line);padding:9px 13px;cursor:pointer;font-family:var(--mono);font-size:11.5px;color:var(--mute);line-height:1.45}.um-bar button:last-child{border-right:0}.um-bar button:hover{background:var(--paper-2)}.um-bar button.on{background:var(--paper-2);box-shadow:inset 0 -3px 0 var(--red)}.um-bar b{display:block;font-size:22px;line-height:1.15;color:var(--ink);font-weight:600;margin:2px 0}.um-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:-4px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .um-steps{display:flex;flex-wrap:wrap;gap:4px}
 .um-steps button{font-family:var(--mono);font-size:12px;padding:6px 10px;border:1px solid var(--strong);background:var(--paper);color:var(--mute);border-radius:3px;cursor:pointer}
 .um-steps button b{font-weight:600;margin-right:2px}
@@ -1233,6 +1233,7 @@ media (prefers-reduced-motion:reduce){*{transition:none!important}}
   <h3 id="model">The whole argument in one model</h3>
   <p class="um-intro">Everything in this letter turns on a chain of three questions. Can AI do the work a new graduate does? Will firms actually use it? Does cheaper work create more junior jobs or fewer? The answers decide what a Santa Clara degree is worth. Walk the chain one step at a time; every setting carries forward.</p>
   <div class="lab-panel" id="um">
+    <div class="um-bar" id="um-bar" aria-label="Current result of the chain, updates as you change settings"></div>
     <div class="um-top">
       <div class="um-steps" id="um-steps" role="tablist" aria-label="Model steps"></div>
       <div class="ctl um-field"><label for="um-maj">Field</label><select id="um-maj" class="sel"></select></div>
@@ -2473,6 +2474,9 @@ function um(){const {o,mk,x,em}=umGet();const nm=mk==="avg"?"the average field":
   document.getElementById("um-dbl-o").textContent=o.dbl+" months";document.getElementById("um-adopt-o").textContent=yrFmt(o.adopt);document.getElementById("um-ceil-o").textContent=Math.round(100*o.ceil)+"%";
   document.getElementById("um-eps-o").textContent=o.eps.toFixed(2);document.getElementById("um-pass-o").textContent=Math.round(100*o.pass)+"%";const ef=umEff(o);document.getElementById("um-eff").innerHTML=`Effective response: ${o.eps.toFixed(2)} × ${Math.round(100*o.pass)}% = <b>${ef.toFixed(2)}</b> · ${ef>1.02?"more junior jobs":ef<.98?"fewer junior jobs":"break-even"}`;
   const S=umState.step;
+  {const B1=umROI(o,x,em,umState.c,true),B0=umROI(o,x,em,umState.c,false),rpB=v=>v==null?"loses money":(100*v).toFixed(1).replace("-","−")+"%",c30b=umCan(2030,o,x),d30b=umTheta(2030,o,x),e35b=umE(2035,o,x);
+   const cells=[["1","Can it?",pct(c30b),"of entry work AI can do by 2030"],["2","Will firms?",pct(d30b),"of it actually done by AI in 2030"],["3","More or fewer jobs?",pf(100*(e35b-1)),"entry-level jobs in 2035 vs. 2022"],["4","The degree",rpB(B1.r),"a year, vs. "+rpB(B0.r)+" with no AI and 7% for stocks"]];
+   document.getElementById("um-bar").innerHTML=cells.map(([n,l,v,t])=>`<button type="button" class="${+n===S?"on":""}" onclick="umGo(${n})">${n} · ${l}<b>${v}</b>${t}</button>`).join("")}
   /* step 1 */
   const can=ys.map(t=>[t,100*umCan(t,o,x)]),ceil=100*umCeil(o,x);
   const task=ys.map(t=>[t,100*umCap(t,o.dbl)]);const rel=umFirst(ys,t=>umCap(t,o.dbl)>=.8);
