@@ -1158,8 +1158,8 @@ media (prefers-reduced-motion:reduce){*{transition:none!important}}
   <p>Section II showed the past: AI got more capable first, and companies put it to use later. This section draws the crossing point as a tree on its side. Everyone shares one trunk until today. Then capability splits into three branches, each crosses the bar at a different date, and each leads to a different country in 2030.</p>
   <figure class="fig">
     <p class="fig-title">The crossover: when AI clears the bar for replacing a junior role</p>
-    <p class="fig-sub">Rising line: the longest job AI can reliably finish on its own, in hours of a skilled person's time. After today it splits into a slow, middle and fast path. Falling dashed line: how much work AI must handle before companies start needing fewer junior employees. Where they cross is the turning point. Each step up the scale is about ten times longer.</p>
-    <p class="howto"><b>How to read:</b> the solid line climbing from the bottom left is what AI can do. The dashed line sloping down is the bar companies need AI to clear. After "today" the AI line splits into a slow, middle and fast path. Each colored dot is where a path crosses the bar, with its date.</p>
+    
+    <p class="howto"><b>How to read:</b> the solid line is the longest task AI can reliably finish on its own. After "today" it splits into a slow, middle and fast path. The dashed line is the bar: the task length AI has to handle before firms need fewer junior hires. Each dot is where a path crosses the bar, with its date. The vertical scale is logarithmic, so equal distances mean equal multiples, not equal hours.</p>
     <div class="legend" id="leg-tree"></div>
     <div class="chart" id="chart-tree"></div>
     <figcaption>A model, not data. Hover for values. Every formula and assumption is in the margin.</figcaption>
@@ -1175,19 +1175,19 @@ media (prefers-reduced-motion:reduce){*{transition:none!important}}
     <p class="fig-title">AI is about two-thirds of the way to a full shock. The economy is about a fifth of the way.</p>
     <p class="howto"><b>How to read:</b> the thick black line is the capability index and the thick red line is the applicability index, both 0 to 100. The thin faded lines behind them are the individual indicators. The shaded space between the two thick lines is the gap: what AI can do that the economy hasn't absorbed yet. Hover anywhere to see every indicator's score for that quarter.</p>
     <div class="kpis">
-      <div><b>68</b><span>capability index, Q3 2026</span></div>
-      <div><b>22</b><span>applicability index</span></div>
-      <div><b>45 pts</b><span>the gap, widening since 2023</span></div>
+      <div><b id="kpi-c">68</b><span>capability index, Q3 2026</span></div>
+      <div><b id="kpi-a">21</b><span>applicability index</span></div>
+      <div><b id="kpi-g">46 pts</b><span>the gap, widening since 2023</span></div>
     </div>
     <div class="chart" id="chart-mega"></div>
-    <figcaption>Quarterly, 2019 to Q3 2026. The gray band marks 2020–21, when the pandemic moved unemployment and business formation for reasons unrelated to AI.</figcaption>
+    <figcaption>Quarterly, 2019 to Q3 2026. The gray band marks 2020–21. Applicability jumps to about 39 there because college-grad and youth unemployment spiked in the pandemic, which has nothing to do with AI. That is why the comparison starts at ChatGPT (late 2022), not at the spike.</figcaption>
     <p class="sowhat"><b>Why it matters for the argument:</b> it turns "AI is changing things" into one number per layer you can track every quarter. The gap is the time institutions have to adjust, and it has been widening since 2023.</p>
   </figure>
   <div class="tablewrap"><table id="score-table" class="score-table">
     <thead><tr><th>Layer</th><th>Indicator</th><th class="n">Latest</th><th class="n">Score</th><th>0 and 100 mean</th><th>Source</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p><b>What the index shows.</b> The two lines barely separate until 2023. Since then, capability has climbed about 11 points a year while applicability has crept up about 4. The gap is the stored-up pressure the crossover chart below projects forward.</p>
+  <p><b>What the index shows.</b> The two lines barely separate until 2023. Since then, capability has climbed about 12 points a year while applicability has crept up about 3. The gap is the stored-up pressure the crossover chart below projects forward.</p>
   <p><b>What it can't show.</b> The endpoints are my judgment, so the direction and the gap matter more than the levels. Two capability measures are research trend lines, not quarterly data. And several applicability measures move for reasons unrelated to AI: interest rates, the end of the pandemic hiring boom, the business cycle. The equal weights and the endpoints are conventions I chose, not estimates, and nothing here separates AI from those other causes. Treat the index as a dashboard, not a measurement of AI's effect.</p>
   <h3>Looking forward: the crossover</h3>
   <p>The index above measures the past. To look ahead, the next chart simplifies each layer to one line it can project: what AI can do, and the bar it has to clear.</p>
@@ -1985,7 +1985,7 @@ const NS="http://www.w3.org/2000/svg";
 function el(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function txt(p,x,y,s,a={}){const t=el("text",{x,y,...a},p);t.textContent=s;return t}
 function tipFor(box){let t=box.querySelector(".tip");if(!t){t=document.createElement("div");t.className="tip";box.appendChild(t)}return t}
-function showTip(box,svg,W,H,x,y,html){const t=tipFor(box),r=svg.getBoundingClientRect();t.innerHTML=html;t.style.left=(x/W*r.width)+"px";t.style.top=(y/H*r.height)+"px";t.style.opacity=1}
+function showTip(box,svg,W,H,x,y,html,inside){const t=tipFor(box),r=svg.getBoundingClientRect();t.innerHTML=html;t.style.transform=inside?"translate(0,0)":"";t.style.left=(x/W*r.width)+"px";t.style.top=(y/H*r.height)+"px";t.style.opacity=1}
 function hideTip(box){tipFor(box).style.opacity=0}
 function fresh(id,W,H,aria){const box=document.getElementById(id);box.querySelectorAll("svg").forEach(x=>x.remove());const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":aria});box.prepend(svg);return [box,svg]}
 function niceTicks(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(+v.toFixed(6));return out}
@@ -2178,7 +2178,7 @@ function megaChart(id){const W=640,H=380,m={l:44,r:150,t:16,b:30},T0=2019,T1=202
   const vl=el("line",{y1:m.t,y2:H-m.b,stroke:css("--mute"),opacity:0},svg),hit=el("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:"transparent"},svg);
   hit.addEventListener("pointermove",e=>{const r=svg.getBoundingClientRect();let t=T0+((e.clientX-r.left)/r.width*W-m.l)/(W-m.l-m.r)*(T1-T0);t=Math.max(T0,Math.min(T1,Math.round(t*4)/4));vl.setAttribute("x1",X(t));vl.setAttribute("x2",X(t));vl.setAttribute("opacity",.6);
     const row=c=>{const v=c.f(t);return v==null?"":`<br>&nbsp;&nbsp;${c.name}: ${Math.round(v)}`};
-    showTip(box,svg,W,H,Math.min(X(t),W-260),m.t+10,`<b>${qlab(t)}</b><br><b>Capability ${Math.round(IDX.C(t))}</b>`+Object.values(IDX.cap).map(row).join("")+`<br><b>Applicability ${Math.round(IDX.A(t))}</b>`+Object.values(IDX.app).map(row).join(""))});
+    showTip(box,svg,W,H,t>2023.5?X(t)-250:X(t)+14,m.t+8,`<b>${qlab(t)}</b><br><b>Capability ${Math.round(IDX.C(t))}</b>`+Object.values(IDX.cap).map(row).join("")+`<br><b>Applicability ${Math.round(IDX.A(t))}</b>`+Object.values(IDX.app).map(row).join(""),true)});
   hit.addEventListener("pointerleave",()=>{hideTip(box);vl.setAttribute("opacity",0)})}
 function scoreTable(){const tb=document.querySelector("#score-table tbody");if(!tb)return;tb.innerHTML="";const t=2026.75;
   [["Capability",IDX.cap],["Applicability",IDX.app]].forEach(([lay,set])=>{Object.values(set).forEach((c,i)=>{const tr=document.createElement("tr");tr.innerHTML=`<td>${i===0?"<b>"+lay+"</b>":""}</td><td>${c.name}</td><td class="n">${c.raw(t)}</td><td class="n"><b>${Math.round(c.f(t))}</b></td><td class="note">${c.anchor}</td><td><a href="${c.src}">${c.srcn}</a></td>`;tb.appendChild(tr)});
@@ -2293,9 +2293,9 @@ function treeChart(id){
   el("path",{d:pth(t=>cap(t,"substantial"),T0,NOW),fill:"none",stroke:css("--ink"),"stroke-width":2.6,"clip-path":`url(#${cid})`},svg);
   KEYS.forEach(k=>{el("path",{d:pth(t=>cap(t,k),NOW,T1),fill:"none",stroke:css(COL[k]),"stroke-width":2.4,"clip-path":`url(#${cid})`},svg);
     const ct=cross[k],cy=Y(bar(ct));el("circle",{cx:X(ct),cy,r:6,fill:css(COL[k]),stroke:css("--paper"),"stroke-width":2},svg);
-    const yr=Math.floor(ct),q=["early","mid","mid","late"][Math.min(3,Math.floor((ct-yr)*4))];const L={extreme:[-10,-10,"end"],substantial:[10,-10,"start"],modest:[10,18,"start"]}[k];txt(svg,X(ct)+L[0],cy+L[1],q+" "+yr,{class:"lbl","text-anchor":L[2]})});
+    const yr=Math.floor(ct),q=["early","mid","mid","late"][Math.min(3,Math.floor((ct-yr)*4))];const L={extreme:[-10,-10,"end"],substantial:[10,-10,"start"],modest:[10,18,"start"]}[k];txt(svg,X(ct)+L[0],cy+L[1],q+" "+yr,{class:"lbl","text-anchor":L[2],"paint-order":"stroke",stroke:css("--paper"),"stroke-width":5,"stroke-linejoin":"round"})});
   [["extreme",0],["substantial",14],["modest",28]].forEach(([k,dy])=>txt(svg,X(T1)+6,m.t+14+dy,"● "+SC[k].label+" · "+OD[k],{class:"lbl",fill:css(COL[k])}));
-  txt(svg,X(T1)+6,m.t+56,"capability branches",{});
+  txt(svg,X(T1)+6,m.t+56,"capability branches",{});txt(svg,X(T1)+6,m.t+70,"(percentages are my odds)",{});
   const vl=el("line",{y1:m.t,y2:H-m.b,stroke:css("--mute"),opacity:0},svg),hit=el("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:"transparent"},svg);
   const fh=v=>v<1?Math.round(v*60)+" min":v<40?v.toFixed(1)+" hr":Math.round(v/8)+" workdays";
   hit.addEventListener("pointermove",e=>{const r=svg.getBoundingClientRect();let t=T0+((e.clientX-r.left)/r.width*W-m.l)/(W-m.l-m.r)*(T1-T0);t=Math.max(T0,Math.min(T1,Math.round(t*4)/4));vl.setAttribute("x1",X(t));vl.setAttribute("x2",X(t));vl.setAttribute("opacity",.6);
@@ -2311,7 +2311,7 @@ function drawStatic(){
   
   const payPts=k=>{const pts=[];let c=0;for(let t=0;t<COLLEGE;t++){c+=(DIRECT_STICKER+INPUTS.forgone_per_year)/Math.pow(1.03,t);pts.push([START+t,-c])}return pts.concat(npv(k,"sticker").path.map(p=>[p.year,p.cum]))};
   lineChart("chart-pay",ALL.map(k=>({key:k,dash:k==="none"?"5 4":"none",pts:payPts(k),nudge:{none:-4,modest:2,substantial:2,extreme:0}[k]})),{rlab:true,ymin:-400000,ymax:400000,yt:4,yfmt:v=>fmt(v),aria:"Cumulative present value of the degree by year",marks:ALL.map(k=>({key:k,x:npv(k,"sticker").payback})).filter(m=>m.x)});
-  megaChart("chart-mega");scoreTable();scuChart("chart-scu");dotPlot("chart-maj");rangeChart("chart-range");tornado("chart-d");
+  megaChart("chart-mega");(()=>{const t=2026.75,c=IDX.C(t),a=IDX.A(t),set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};set("kpi-c",Math.round(c));set("kpi-a",Math.round(a));set("kpi-g",Math.round(c-a)+" pts")})();scoreTable();scuChart("chart-scu");dotPlot("chart-maj");rangeChart("chart-range");tornado("chart-d");
   legendCustom("leg-tree",[["--ink","AI capability: longest task it does reliably"],["--ink","The bar: task length needed to replace a junior role",true]]);treeChart("chart-tree");
   founderChart("chart-fd");
 }
